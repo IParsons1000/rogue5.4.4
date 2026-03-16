@@ -29,6 +29,8 @@
     SUCH DAMAGE.
 */
 
+#define _POSIX_C_SOURCE 1
+#define _XOPEN_SOURCE 1
 #include <stdlib.h>
 #include <string.h>
 
@@ -84,6 +86,7 @@
 #include <curses.h> /* AIX requires curses.h be included before term.h */
 
 #if defined(HAVE_TERM_H)
+#define NCURSES_INTERNALS
 #include <term.h>
 #elif defined(HAVE_NCURSES_TERM_H)
 #include <ncurses/term.h>
@@ -261,7 +264,7 @@ md_hasclreol()
 #ifdef NCURSES_VERSION
     if (cur_term == NULL)
 	return(0);
-    if (cur_term->type.Strings == NULL)
+    if (CUR Strings == NULL)
 	return(0);
 #endif
     return((clr_eol != NULL) && (*clr_eol != 0));

@@ -15,6 +15,9 @@ AX_CHECK_COMPILE_FLAG([-std=c89],
 AC_PROG_CC
 
 # Checks for libraries.
+AC_SEARCH_LIBS(clear, curses)
+AC_SEARCH_LIBS(erasechar, tinfo)
+AC_SEARCH_LIBS(killchar, tinfo)
 
 # Checks for header files.
 AC_CHECK_HEADERS([arpa/inet.h sys/utsname.h pwd.h fcntl.h limits.h nlist.h stdlib.h string.h sys/ioctl.h termios.h unistd.h utmp.h term.h ncurses/term.h process.h])
