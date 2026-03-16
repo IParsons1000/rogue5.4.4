@@ -9,6 +9,9 @@ AC_CONFIG_FILES([Makefile rogue.6 rogue.cat rogue.doc rogue.html rogue.me])
 AC_CANONICAL_TARGET([])
 
 # Checks for programs.
+AX_CHECK_COMPILE_FLAG([-std=c89],
+	[AX_APPEND_FLAG([-std=c89])],
+	[AC_MSG_WARN([-std=c89 not supported, you may have to modify CFLAGS if your compiler does not use C89 by default])])
 AC_PROG_CC
 
 # Checks for libraries.
@@ -22,7 +25,7 @@ AC_C_CONST
 AC_TYPE_UID_T
 AC_TYPE_SIZE_T
 AC_STRUCT_TM
-MP_WITH_CURSES
+AX_WITH_CURSES
 # Checks for library functions.
 AC_FUNC_FORK
 AC_FUNC_LSTAT
